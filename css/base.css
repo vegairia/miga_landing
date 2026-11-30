@@ -1,0 +1,105 @@
+/* ==================================================================
+   MIGA — Base: tipografía, enlaces, foco, utilidades de texto
+   ================================================================== */
+html { scroll-behavior: smooth; scroll-padding-top: calc(var(--header-h) + 1rem); }
+body {
+  background: var(--azucar);
+  color: var(--espresso);
+  font-family: var(--font-text);
+  font-size: var(--fs-body);
+  line-height: var(--lh-body);
+  font-weight: 350;
+  font-variation-settings: 'opsz' 14, 'SOFT' 50, 'WONK' 0;
+  overflow-x: clip;
+}
+body.is-locked { overflow: hidden; }
+
+::selection { background: var(--miga); color: var(--espresso); }
+
+/* Titulares — Forum */
+.display, h1, h2, h3, .h1, .h2, .h3 {
+  font-family: var(--font-display);
+  font-weight: 400;
+  line-height: var(--lh-heading);
+  letter-spacing: -0.005em;
+  text-wrap: balance;
+}
+h1, .h1 { font-size: var(--fs-h1); line-height: var(--lh-tight); }
+h2, .h2 { font-size: var(--fs-h2); }
+h3, .h3 { font-size: var(--fs-h3); }
+h4, .h4 { font-family: var(--font-text); font-size: var(--fs-h4); line-height: 1.3; font-weight: 400; }
+
+p { text-wrap: pretty; }
+.lead { font-size: var(--fs-lead); line-height: 1.55; color: var(--fg-muted); font-weight: 320; }
+.muted { color: var(--fg-muted); }
+.soft { color: var(--fg-soft); }
+em, .italic { font-style: italic; font-variation-settings: 'opsz' 14, 'SOFT' 100, 'WONK' 1; }
+
+/* Eyebrows y etiquetas técnicas (tipo etiqueta de producto) */
+.eyebrow, .label {
+  font-family: var(--font-text);
+  font-size: var(--fs-micro);
+  font-weight: 500;
+  letter-spacing: var(--tracking-eyebrow);
+  text-transform: uppercase;
+  line-height: 1.4;
+  color: var(--accent);
+  font-variation-settings: 'opsz' 9;
+}
+.label { letter-spacing: var(--tracking-label); color: var(--fg-soft); }
+.eyebrow--fg { color: var(--fg); }
+
+.section-index {
+  display: inline-flex; align-items: center; gap: 0.9em;
+  font-size: var(--fs-micro); letter-spacing: var(--tracking-eyebrow); text-transform: uppercase;
+  color: var(--fg-soft); font-weight: 500; font-variation-settings: 'opsz' 9;
+}
+.section-index b { font-weight: 500; color: var(--accent); }
+.section-index::after { content: ''; width: 3rem; height: 1px; background: currentColor; opacity: 0.5; }
+
+.num { font-variant-numeric: tabular-nums lining-nums; }
+
+/* Enlaces con subrayado que crece desde la izquierda */
+.link {
+  position: relative; display: inline-flex; align-items: center; gap: 0.5em;
+  padding-bottom: 2px;
+  background-image: linear-gradient(currentColor, currentColor);
+  background-size: 0% 1px; background-position: 0 100%; background-repeat: no-repeat;
+  transition: background-size var(--dur-trans) var(--ease-out);
+}
+.link:hover, .link:focus-visible { background-size: 100% 1px; }
+.link--static { background-size: 100% 1px; }
+.link--static:hover { background-size: 0% 1px; background-position: 100% 100%; }
+.prose a { text-decoration: underline; text-underline-offset: 3px; text-decoration-thickness: 1px; }
+
+/* Foco visible y accesible */
+:focus-visible { outline: 1.5px solid var(--corteza); outline-offset: 3px; }
+.theme-dark :focus-visible { outline-color: var(--miga); }
+
+.skip-link {
+  position: fixed; top: 0.75rem; left: 0.75rem; z-index: 200;
+  background: var(--espresso); color: var(--harina); padding: 0.75rem 1rem;
+  font-size: var(--fs-small); transform: translateY(-160%); transition: transform var(--dur-micro) var(--ease-out);
+}
+.skip-link:focus { transform: none; }
+
+.visually-hidden {
+  position: absolute !important; width: 1px; height: 1px; padding: 0; margin: -1px;
+  overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; border: 0;
+}
+
+/* Prosa (páginas legales, FAQ) */
+.prose { max-width: 68ch; }
+.prose > * + * { margin-top: 1.1em; }
+.prose h2 { font-size: var(--fs-h3); margin-top: 2.2em; }
+.prose h3 { font-size: var(--fs-h4); font-family: var(--font-text); margin-top: 1.8em; }
+.prose ul { padding-left: 1.2em; }
+.prose li + li { margin-top: 0.4em; }
+
+/* Etiqueta "Pendiente de definir" */
+.pending {
+  display: inline-flex; align-items: center; gap: 0.5em;
+  font-size: var(--fs-micro); letter-spacing: var(--tracking-label); text-transform: uppercase;
+  color: var(--fg-soft); font-weight: 500; font-style: normal;
+}
+.pending::before { content: ''; width: 0.9em; height: 1px; background: currentColor; }

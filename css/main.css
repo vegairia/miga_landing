@@ -1,0 +1,15 @@
+/* ==================================================================
+   MIGA — Hoja principal
+   Orden: tokens → reset → base → layout → componentes → páginas →
+          motion → responsive
+   (Para producción se pueden concatenar en un único archivo; ver README.)
+   ================================================================== */
+@import url('./variables.css');
+@import url('./fonts.css');
+@import url('./reset.css');
+@import url('./base.css');
+@import url('./layout.css');
+@import url('./components.css');
+@import url('./pages.css');
+@import url('./animations.css');
+@import url('./responsive.css');

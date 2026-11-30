@@ -1,0 +1,133 @@
+/* ==================================================================
+   MIGA — Landing (venta online próximamente)
+   Solo para esta versión. Usa los tokens de css/variables.css.
+   ================================================================== */
+
+/* El menú baja a cada sección: desplazamiento suave y sin quedar tapado por el header */
+html { scroll-behavior: smooth; }
+@media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
+main section[id] { scroll-margin-top: calc(var(--header-h) - 1px); }
+
+/* Sección "Tienda · próximamente" */
+.soon-sale__grid {
+  display: grid;
+  gap: var(--space-7);
+  align-items: start;
+}
+.soon-sale__head h2 { font-size: var(--fs-h2); line-height: var(--lh-heading); margin: var(--space-3) 0 var(--space-4); max-width: 16ch; }
+.soon-sale__head .lead { max-width: 38ch; margin-bottom: var(--space-5); }
+
+.soon-sale__list {
+  display: grid;
+  gap: 0;
+  border-top: 1px solid var(--line-strong);
+}
+.soon-sale__list li {
+  display: grid;
+  gap: var(--space-2);
+  padding: var(--space-5) 0;
+  border-bottom: 1px solid var(--line);
+}
+.soon-sale__list h3 {
+  font-family: var(--font-display);
+  font-weight: 400;
+  font-size: var(--fs-h4);
+  line-height: 1.2;
+  margin: 0;
+}
+.soon-sale__list .tag { justify-self: start; }
+.soon-sale__list p { margin: 0; max-width: 42ch; }
+
+@media (min-width: 900px) {
+  .soon-sale__grid { grid-template-columns: 5fr 6fr; gap: var(--space-9); }
+}
+
+/* Los paneles de panettone ya no son enlaces */
+.showcase__panel-media { display: block; }
+
+/* ---- Premio: foto completa, sin recorte ---- */
+.award-section__figure--full { max-width: 560px; }
+@media (max-width: 767px) { .award-section__figure--full { margin-left: 0; max-width: none; } .award-section__figure--full .media { aspect-ratio: 1122/1402; } }
+
+
+/* ---- Carrusel sin pies de foto ---- */
+.reel__item:not(:has(figcaption)) { padding-bottom: 0; }
+
+/* ---- Sello del premio: recto, en la esquina superior derecha de la foto ---- */
+.award-section__figure--full { position: relative; }
+.award-seal {
+  position: absolute; z-index: 3; pointer-events: none;
+  width: clamp(110px, 9vw, 150px); height: auto;
+  top: clamp(-34px, -2.4vw, -18px); right: clamp(-48px, -3vw, -20px);
+  filter: drop-shadow(0 12px 22px rgba(20, 12, 8, 0.3));
+}
+@media (max-width: 767px) { .award-seal { width: 96px; top: -18px; right: 8px; } }
+
+/* ---- Exposición de panettones: fotos enteras, sin recortar ---- */
+.showcase__img .media > img,
+.showcase__panel-media .media > img { object-fit: contain; }
+.showcase__panel-media .media { aspect-ratio: 4/5 !important; }
+
+
+/* ==================================================================
+   Ajustes de ordenador: cada sección cabe en una pantalla
+   ================================================================== */
+
+/* Sello del premio: esquina inferior izquierda de la foto */
+.award-seal { top: auto; right: auto; bottom: clamp(-40px, -2.6vw, -20px); left: clamp(-44px, -2.8vw, -18px); }
+@media (max-width: 767px) { .award-seal { width: 92px; bottom: -16px; left: 6px; top: auto; right: auto; } }
+
+@media (min-width: 1024px) {
+  /* Reconocimiento: foto a la izquierda, número + texto a la derecha */
+  .award-section .container {
+    display: grid; grid-template-columns: repeat(12, minmax(0, 1fr));
+    column-gap: var(--gutter); row-gap: clamp(1rem, 2vw, 2rem); align-items: center;
+  }
+  .award-section .container > .section-index { grid-column: 1 / -1; grid-row: 1; }
+  .award-section__grid { display: contents; }
+  .award-section__figure.award-section__figure--full {
+    grid-column: 1 / span 5; grid-row: 2 / span 2; margin: 0; max-width: none; justify-self: start;
+  }
+  .award-section__figure--full .media { height: min(70vh, 640px); width: auto; aspect-ratio: 1122 / 1402; }
+  .award-section__numeral { grid-column: 7 / -1; grid-row: 2; align-self: end; }
+  .award-section__rank { font-size: clamp(6rem, 3rem + 7vw, 12rem); line-height: 0.85; }
+  .award-section__text { grid-column: 7 / -1; grid-row: 3; align-self: start; padding-bottom: 0; }
+
+  /* Quiénes somos: la foto no pasa de la altura de la pantalla */
+  .about-teaser__figure { justify-self: end; }
+  .about-teaser__figure .media { height: min(72vh, 660px); width: auto; aspect-ratio: 4 / 5; }
+}
+
+@media (min-width: 768px) {
+  /* Carrusel: altura según la pantalla */
+  .reel__track { --h: clamp(280px, 48vh, 470px); }
+}
+
+/* Márgenes verticales según la altura de la pantalla (portátiles) */
+@media (min-width: 1024px) {
+  :root { --section-y: clamp(3.5rem, 9vh, 8rem); }
+  .section-head { margin-bottom: clamp(1.5rem, 4vh, 3rem); }
+}
+
+/* Premio: el pie de foto a la derecha para que el sello no lo tape */
+.award-section__figure--full figcaption { text-align: right; }
+@media (min-width: 1024px) {
+  /* foto un poco más a la derecha */
+  .award-section__figure.award-section__figure--full { grid-column: 2 / span 5; }
+}
+
+/* Tres Chocolates: la foto llena el recuadro (sin bandas a los lados); el panettone se ve entero */
+.showcase__img .media > img[src*="panettone-chocolate-1200"],
+.showcase__panel-media .media > img[src*="panettone-chocolate-1200"] { object-fit: cover; object-position: 50% 55%; }
+
+/* Premio: el círculo del obrador en la esquina superior derecha de la foto */
+@media (min-width: 1024px) {
+  .award-section__emblem { left: auto; right: calc(var(--size) * -0.5); top: calc(var(--size) * -0.5); }
+}
+
+/* Exposición de panettones (solo ordenador): recuadro estrecho, con la forma de la foto, sin bandas */
+@media (min-width: 1024px) {
+  .showcase__frame { flex: 1 1 0; min-height: 0; width: auto; aspect-ratio: 4 / 5; align-self: center; max-width: 100%; }
+  .showcase__img .media > img,
+  .showcase__img .media > img[src*="panettone-chocolate-1200"] { object-fit: cover; object-position: 50% 50%; }
+}

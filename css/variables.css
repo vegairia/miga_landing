@@ -1,0 +1,113 @@
+/* ==================================================================
+   MIGA — Design tokens
+   Fuente: Manual de identidad MIGA. No modificar la paleta corporativa.
+   ================================================================== */
+:root {
+  /* Paleta principal */
+  --espresso: #3E2B22;
+  --corteza: #8B6244;
+  --miga: #C8AF90;
+  --harina: #F3E7D1;
+
+  /* Paleta secundaria */
+  --piedra: #2B2A29;
+  --carbon: #54524F;
+  --ceniza: #7D7975;
+  --humo: #A6A19C;
+  --azucar: #FCFBF9;
+  --nata: #F0EEE9;
+  --masa-madre: #E3E0D8;
+  --avena: #D6D1C8;
+
+  /* Derivados (mezclas de la propia paleta, para líneas y estados) */
+  --espresso-deep: #33231c;           /* espresso ligeramente más profundo para capas */
+  --line-dark: rgba(62, 43, 34, 0.16);
+  --line-dark-strong: rgba(62, 43, 34, 0.32);
+  --line-light: rgba(243, 231, 209, 0.16);
+  --line-light-strong: rgba(243, 231, 209, 0.34);
+  --error: #8a3b2a;                   /* corteza tostada para errores, dentro de la gama cálida */
+
+  /* Semánticos (tema claro por defecto) */
+  --bg: var(--azucar);
+  --fg: var(--espresso);
+  --fg-muted: var(--carbon);
+  --fg-soft: var(--ceniza);
+  --accent: var(--corteza);
+  --line: var(--line-dark);
+  --line-strong: var(--line-dark-strong);
+  --surface: var(--harina);
+
+  /* Tipografía — ver css/fonts.css para sustituir por archivos originales */
+  --font-display: 'Gilda Display', 'MIGA Display Fallback', 'Cormorant Garamond', 'Times New Roman', serif;
+  --font-text: 'Petrona', 'MIGA Text Fallback', Georgia, 'Times New Roman', serif;
+
+  /* Escala tipográfica fluida (360px → 1440px) */
+  --fs-mega: clamp(7rem, 4rem + 22vw, 26rem);
+  --fs-hero: clamp(2.6rem, 1.5rem + 3.9vw, 5.6rem);
+  --fs-h1: clamp(2.4rem, 1.7rem + 3.2vw, 5rem);
+  --fs-h2: clamp(2rem, 1.5rem + 2.2vw, 3.75rem);
+  --fs-h3: clamp(1.5rem, 1.25rem + 1vw, 2.25rem);
+  --fs-h4: clamp(1.2rem, 1.1rem + 0.4vw, 1.5rem);
+  --fs-lead: clamp(1.06rem, 1rem + 0.3vw, 1.3rem);
+  --fs-body: clamp(0.97rem, 0.94rem + 0.12vw, 1.06rem);
+  --fs-small: 0.875rem;
+  --fs-micro: 0.6875rem;   /* 11px — eyebrows / etiquetas técnicas */
+
+  --tracking-eyebrow: 0.24em;
+  --tracking-label: 0.14em;
+  --lh-tight: 1.02;
+  --lh-heading: 1.08;
+  --lh-body: 1.65;
+
+  /* Espaciado */
+  --space-1: 0.25rem;
+  --space-2: 0.5rem;
+  --space-3: 0.75rem;
+  --space-4: 1rem;
+  --space-5: 1.5rem;
+  --space-6: 2rem;
+  --space-7: 3rem;
+  --space-8: 4rem;
+  --space-9: 6rem;
+  --space-10: 8rem;
+  --section-y: clamp(5rem, 3rem + 8vw, 11rem);
+  --gutter: clamp(1rem, 0.5rem + 2.4vw, 3rem);
+  --container: 1440px;
+  --container-narrow: 880px;
+  --header-h: 72px;
+
+  /* Bordes: esquinas vivas, como el packaging */
+  --radius: 2px;
+  --radius-pill: 999px;
+
+  /* Movimiento — "masa que respira" */
+  --ease-out: cubic-bezier(0.22, 0.61, 0.36, 1);
+  --ease-in-out: cubic-bezier(0.65, 0.05, 0.36, 1);
+  --ease-breathe: cubic-bezier(0.33, 0, 0.15, 1);
+  --dur-micro: 220ms;
+  --dur-trans: 560ms;
+  --dur-reveal: 950ms;
+
+  --z-header: 50;
+  --z-drawer: 80;
+  --z-menu: 45; /* por debajo del header para que el botón de cerrar siga visible */
+  --z-toast: 90;
+}
+
+/* Temas de sección: cambian los semánticos en bloque */
+.theme-dark {
+  --bg: var(--espresso);
+  --fg: var(--harina);
+  --fg-muted: rgba(243, 231, 209, 0.78);
+  --fg-soft: rgba(243, 231, 209, 0.56);
+  --accent: var(--miga);
+  --line: var(--line-light);
+  --line-strong: var(--line-light-strong);
+  --surface: var(--espresso-deep);
+}
+/* Cualquier bloque con tema pinta su propio fondo y color de texto */
+.theme-dark, .theme-harina, .theme-nata, .theme-masa, .theme-azucar { background-color: var(--bg); color: var(--fg); }
+.theme-harina { --bg: var(--harina); --surface: var(--azucar); }
+.theme-nata { --bg: var(--nata); --surface: var(--azucar); }
+.theme-masa { --bg: var(--masa-madre); --surface: var(--nata); }
+.theme-azucar { --bg: var(--azucar); --surface: var(--harina); }

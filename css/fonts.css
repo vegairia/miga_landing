@@ -1,0 +1,54 @@
+/* ==================================================================
+   MIGA — Tipografía
+   ------------------------------------------------------------------
+   Sistema del manual:  Display → Gilda Display   ·   Texto → Petrona
+
+   ESTADO ACTUAL: Gilda Display y Petrona se cargan desde Google Fonts
+   (enlace <link> en cada HTML).
+
+   PARA AUTOALOJAR (recomendado por RGPD y rendimiento):
+     1. Copia los archivos .woff2 originales a /assets/fonts/
+     2. Descomenta los @font-face de abajo
+     3. Elimina los <link> de fonts.googleapis.com / fonts.gstatic.com
+        de los HTML (buscar "GOOGLE-FONTS").
+   Los nombres de familia ('Gilda Display', 'Petrona') no cambian, así que
+   el resto del CSS no necesita tocarse.
+   ================================================================== */
+
+/*
+@font-face {
+  font-family: 'Forum';
+  src: url('/assets/fonts/Forum-Regular.woff2') format('woff2');
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+}
+@font-face {
+  font-family: 'Fraunces';
+  src: url('/assets/fonts/Fraunces-VariableFont.woff2') format('woff2-variations');
+  font-weight: 300 700;
+  font-style: normal;
+  font-display: swap;
+}
+@font-face {
+  font-family: 'Fraunces';
+  src: url('/assets/fonts/Fraunces-Italic-VariableFont.woff2') format('woff2-variations');
+  font-weight: 300 700;
+  font-style: italic;
+  font-display: swap;
+}
+*/
+
+/* Fallbacks métricamente ajustados para minimizar layout shift
+   mientras cargan las fuentes de marca. */
+@font-face {
+  font-family: 'MIGA Display Fallback';
+  src: local('Times New Roman'), local('TimesNewRomanPSMT');
+  size-adjust: 92%;
+  ascent-override: 92%;
+}
+@font-face {
+  font-family: 'MIGA Text Fallback';
+  src: local('Georgia');
+  size-adjust: 98%;
+}
